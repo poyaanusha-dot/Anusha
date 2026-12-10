@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASR Malaria Control | Alluri Sitarama Raju District</title>
+<style>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef3fb;
+    color: #1d2a3a;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #1f63d6 0%, #0d3c94 100%);
+    color: #fff;
+    padding: 18px 12px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar .badge {
+    width: 84px; height: 84px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #ff4b4b;
+    display: grid; place-items: center;
+    font-size: 40px;
+    color: #ff4b4b;
+  }
+  .sidebar .brand {
+    text-align: center;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: .5px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+  }
+  .sidebar .brand span { color: #ffe14d; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    color: #e6f0ff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: background .2s;
+  }
+  .nav a:hover { background: rgba(255,255,255,.15); }
+  .nav a.active {
+    background: #fff;
+    color: #1f63d6;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+  }
+  .nav .ico { width: 24px; text-align: center; font-size: 18px; }
+  .slogan {
+    margin-top: auto;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffe14d;
+    line-height: 1.2;
+    padding-top: 16px;
+  }
+  .slogan span { color: #ff4b4b; }
+
+  /* ---------- Main ---------- */
+  main { flex: 1; min-width: 0; }
+
+  .topbar {
+    background: linear-gradient(90deg, #0d3c94, #1f63d6, #0d3c94);
+    color: #fff;
+    text-align: center;
+    padding: 16px 16px 12px;
+    border-bottom: 4px solid #d62828;
+  }
+  .topbar h1 { font-size: 32px; font-weight: 800; letter-spacing: .5px; }
+  .topbar h1 .red { color: #ff4b4b; }
+  .topbar h1 .asr { color: #ffe14d; }
+  .topbar p { font-style: italic; color: #ffe14d; font-weight: 700; margin-top: 2px; }
+
+  .content { padding: 22px; }
+
+  /* ---------- Hero (screenshot style) ---------- */
+  .hero {
+    position: relative;
+    height: 340px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0d3c94 url("hero-village-health-visit.jpg") center 30% / cover no-repeat;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px 60px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(13,60,148,.25);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(8,40,110,.88) 0%, rgba(8,40,110,.45) 55%, rgba(8,40,110,.05) 100%);
+  }
+  .hero > * { position: relative; }
+  .hero .project-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #ff4b4b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .hero h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0,0,0,.4);
+    max-width: 600px;
+  }
+  .hero h2 .asr { color: #ffe14d; }
+  .hero p.tagline {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,.5);
+  }
+  .btn-visit {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 20px;
+    background: #2ecc40;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    transition: transform .15s, background .2s;
+  }
+  .btn-visit:hover { background: #25a935; transform: translateY(-2px); }
+
+  .search-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background: #fff;
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    z-index: 2;
+  }
+  .search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #c9d6ea;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    color: #1d2a3a;
+  }
+  .search-bar button {
+    background: #1f63d6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 22px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ---------- Welcome banner ---------- */
+  .welcome {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(20,60,120,.08);
+  }
+  .welcome h3 { color: #0d2f8a; font-size: 22px; }
+  .welcome p { color: #6a2fb5; font-style: italic; font-weight: 600; margin-top: 4px; }
+
+  /* ---------- Stat cards ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.14);
+  }
+  .stat .icon { font-size: 36px; }
+  .stat .num { font-size: 36px; font-weight: 800; line-height: 1; }
+  .stat .label { font-size: 14px; margin-top: 4px; }
+  .stat.total     { background: linear-gradient(135deg, #3b8cf0, #1f63d6); }
+  .stat.active    { background: linear-gradient(135deg, #51d24f, #2aa52a); }
+  .stat.recovered { background: linear-gradient(135deg, #a64bf0, #7b1fd1); }
+  .stat.pending   { background: linear-gradient(135deg, #ffa33a, #f57c00); }
+
+  /* ---------- Cards ---------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(20,60,120,.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .card h3 {
+    font-size: 16px;
+    color: #0d2f8a;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #e3ecf8;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Bar chart */
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 240px;
+    padding: 24px 10px 0;
+    border-left: 2px solid #cfdbec;
+    border-bottom: 2px solid #cfdbec;
+  }
+  .bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 18%;
+    height: 100%;
+  }
+  .bar-val { font-weight: 800; margin-bottom: 4px; font-size: 15px; }
+  .bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    height: 0;
+    transition: height .9s ease;
+  }
+  .bar-label { font-size: 12px; color: #4a5b70; margin-top: 8px; text-align: center; }
+
+  /* Prevention tips */
+  .tips { list-style: none; }
+  .tips li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 15px;
+    border-bottom: 1px dashed #e0e8f3;
+  }
+  .tips li:last-child { border-bottom: none; }
+  .tick {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #2aa52a;
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .stop-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #fff;
+    border: 6px solid #d62828;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    opacity: .9;
+  }
+
+  /* Doctor */
+  .doctor { display: flex; gap: 16px; align-items: center; }
+  .doctor .avatar {
+    width: 96px; height: 96px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    display: grid; place-items: center;
+    font-size: 50px;
+    flex-shrink: 0;
+  }
+  .doctor table { font-size: 15px; border-collapse: collapse; }
+  .doctor td { padding: 5px 10px 5px 0; vertical-align: top; }
+  .doctor td:first-child { font-weight: 700; color: #4a5b70; white-space: nowrap; }
+  .about p { font-size: 15px; line-height: 1.65; color: #4a5b70; }
+
+  /* ---------- Photo sections ---------- */
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0d2f8a;
+    margin: 26px 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .photo {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #cfd9e6;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 24px 12px 10px;
+    background: linear-gradient(transparent, rgba(0,0,0,.75));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Banners */
+  .banner {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    color: #fff;
+    margin-top: 22px;
+    background-color: #0d3c94;
+  }
+  .banner::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(13,60,148,.92), rgba(13,60,148,.3));
+  }
+  .banner div { position: relative; }
+  .banner h3 { font-size: 24px; margin-bottom: 6px; }
+  .banner p { font-size: 15px; }
+
+  footer {
+    text-align: center;
+    color: #4a5b70;
+    font-size: 13px;
+    padding: 18px;
+    margin-top: 22px;
+    background: #fff;
+    border-radius: 10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 10px; }
+    .sidebar .badge { width: 56px; height: 56px; font-size: 26px; margin: 0 10px 0 0; }
+    .sidebar .brand { display: none; }
+    .nav { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+    .nav a { margin: 0; padding: 8px 10px; font-size: 13px; }
+    .slogan { display: none; }
+    .grid-2, .info-grid { grid-template-columns: 1fr; }
+    .hero { height: 320px; padding: 0 22px 60px; }
+    .hero h2 { font-size: 28px; }
+    .topbar h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="badge">🦟</div>
+  <div class="brand">ASR <span>MALARIA</span> CONTROL</div>
+  <nav class="nav">
+    <a href="#dashboard" class="active"><span class="ico">🏠</span> Dashboard</a>
+    <a href="#registration"><span class="ico">🧑‍🤝‍🧑</span> Patient Registration</a>
+    <a href="#cases"><span class="ico">🦟</span> Malaria Cases</a>
+    <a href="#reports"><span class="ico">📊</span> Reports</a>
+    <a href="#doctor"><span class="ico">👨‍⚕️</span> Doctor Details</a>
+    <a href="#about"><span class="ico">ℹ️</span> About</a>
+    <a href="#contact"><span class="ico">📞</span> Contact</a>
+  </nav>
+  <div class="slogan">Say <span>NO</span><br>to Malaria</div>
+</aside>
+
+<main>
+  <header class="topbar" id="dashboard">
+    <h1><span class="red">ASR MALARIA</span> <span class="asr">CONTROL</span> SYSTEM</h1>
+    <p>Prevent Malaria… Build a Healthy Community…</p>
+  </header>
+
+  <div class="content">
+
+    <!-- Hero (screenshot style) -->
+    <section class="hero">
+      <span class="project-tag">ASR MALARIA CONTROL</span>
+<img src="image.jpg">
+      <h2><span class="asr">ASR</span> Malaria Control and Early Detection</h2>
+      <p class="tagline">Protect your village. Detect early. Stay healthy.</p>
+      <a href="#contact" class="btn-visit">Book Health Visit</a>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search Symptoms, Test, Village…" aria-label="Search">
+        <button>Search</button>
+      </div>
+    </section>
+
+    <!-- Welcome -->
+    <div class="welcome">
+      <h3>Welcome to ASR Malaria Control Management System</h3>
+      <p>Together for a Malaria Free Tomorrow…</p>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats" id="registration">
+      <div class="stat total">
+        <div class="icon">👥</div>
+        <div><div class="num">120</div><div class="label">Total Cases</div></div>
+      </div>
+      <div class="stat active">
+        <div class="icon">🛏️</div>
+        <div><div class="num">35</div><div class="label">Active Cases</div></div>
+      </div>
+      <div class="stat recovered">
+        <div class="icon">💜</div>
+        <div><div class="num">80</div><div class="label">Recovered Patients</div></div>
+      </div>
+      <div class="stat pending">
+        <div class="icon">📄</div>
+        <div><div class="num">5</div><div class="label">Pending Reports</div></div>
+      </div>
+    </section>
+
+    <!-- Chart + Tips -->
+    <section class="grid-2" id="cases">
+      <div class="card">
+        <h3>📈 Malaria Cases Overview</h3>
+        <div class="chart">
+          <div class="bar-wrap">
+            <div class="bar-val">120</div>
+            <div class="bar" data-h="100" style="background:#1f63d6"></div>
+            <div class="bar-label">Total Cases</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-val">35</div>
+            <div class="bar" data-h="29" style="background:#2aa52a"></div>
+            <div class="bar-label">Active Cases</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-val">80</div>
+            <div class="bar" data-h="67" style="background:#7b1fd1"></div>
+            <div class="bar-label">Recovered</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-val">5</div>
+            <div class="bar" data-h="4" style="background:#f57c00"></div>
+            <div class="bar-label">Pending</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="reports">
+        <h3>🛡️ Prevention Tips</h3>
+        <ul class="tips">
+          <li><span class="tick">✓</span> Use mosquito nets</li>
+          <li><span class="tick">✓</span> Avoid stagnant water</li>
+          <li><span class="tick">✓</span> Keep surroundings clean</li>
+          <li><span class="tick">✓</span> Use mosquito repellents</li>
+          <li><span class="tick">✓</span> Seek medical help if fever occurs</li>
+        </ul>
+        <div class="stop-badge">🦟</div>
+      </div>
+    </section>
+
+    <!-- Doctor + About -->
+    <section class="info-grid">
+      <div class="card" id="doctor">
+        <h3>🩺 Doctor Details</h3>
+        <div class="doctor">
+          <div class="avatar">👩‍⚕️</div>
+          <table>
+            <tr><td>Doctor Name</td><td>: Dr. Ravi Kumar</td></tr>
+            <tr><td>Department</td><td>: General Medicine</td></tr>
+            <tr><td>Hospital</td><td>: Tribal Health Centre</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card about" id="about">
+        <h3>ℹ️ About This Project</h3>
+        <p>ASR Malaria Control helps to monitor malaria cases, register patients and spread awareness about malaria prevention across Alluri Sitarama Raju district for a healthier and disease-free society.</p>
+      </div>
+    </section>
+
+    <!-- Photo sections -->
+    <h2 class="section-title">🏘️ Our Approach</h2>
+    <div class="photo-grid">
+      <div class="photo"><img src="i.jpg" alt="Rapid malaria test at village level"><div class="cap">Rapid malaria test at village level</div></div>
+      <div class="photo"><img src="siri.jpg" alt="House-to-house survey"><div class="cap">House-to-house fever survey</div></div>
+      <div class="photo"><img src="rapid.jpg" alt="Rapid test kit close-up"><div class="cap">Rapid test kit</div></div>
+      <div class="photo"><img src="Ammu.jpg" alt="Insecticidal bed net"><div class="cap">Insecticidal bed nets</div></div>
+      <div class="photo"><img src="n.jpg" alt="Village volunteers"><div class="cap">Village volunteers</div></div>
+    </div>
+
+    <h2 class="section-title">⚠️ The Problem</h2>
+    <div class="photo-grid">
+      <div class="photo"><img src="house.jpg" alt="Village near forest and stream"><div class="cap">Villages near forest and stream</div></div>
+      <div class="photo"><img src="i.jpg" alt="Family with a sick member at home"><div class="cap">Late diagnosis</div></div>
+      <div class="photo"><img src="u.jpg" alt="Muddy road to a village in monsoon"><div class="cap">Distance to care</div></div>
+      <div class="photo"><img src="rajesh.jpg" alt="Labourers travelling"><div class="cap">Seasonal migration</div></div>
+    </div>
+
+    <h2 class="section-title">🔁 How Care Works</h2>
+    <div class="photo-grid">
+      <div class="photo"><img src="asha.jpg" alt="Villager reporting fever to ASHA"><div class="cap">1. Fever reported</div></div>
+      <div class="photo"><img src="read.jpg" alt="Test being read at sub-centre"><div class="cap">2. Test</div></div>
+      <div class="photo"><img src="tablets.jpg" alt="Patient receiving medicine"><div class="cap">3. Treatment</div></div>
+      <div class="photo"><img src="sithara.jpg" alt="Follow-up visit to households"><div class="cap">4. Follow-up</div></div>
+    </div>
+
+    <h2 class="section-title">🖼️ Gallery</h2>
+    <div class="photo-grid">
+      <div class="photo"><img src="net.jpg" alt="Family under a treated net"><div class="cap">Family under a treated net</div></div>
+      <div class="photo"><img src="ORI2.jpg" alt="Staff recording fever cases"><div class="cap">Fever case records</div></div>
+      <div class="photo"><img src="school.jpg" alt="School malaria session"><div class="cap">School awareness</div></div>
+      <div class="photo"><img src="see.jpg" alt="Indoor residual spraying"><div class="cap">Indoor residual spraying</div></div>
+    </div>
+
+    <section class="banner" id="reports-banner" style="background-image:url('report-banner.jpg')">
+      <div>
+        <h3>Reports</h3>
+        <p>Track cases, follow-ups and pending reports across every village.</p>
+      </div>
+    </section>
+
+    <section class="banner" id="contact" style="background-image:url('contact-banner.jpg')">
+      <div>
+        <h3>Contact Us</h3>
+        <p>Reach your nearest Tribal Health Centre for testing, treatment and advice.</p>
+      </div>
+    </section>
+
+    <footer>© ASR Malaria Control · Together for a Malaria Free Tomorrow</footer>
+  </div>
+</main>
+
+<script>
+  // Animate bar heights on load
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".bar").forEach(bar => {
+      bar.style.height = bar.dataset.h + "%";
+    });
+  });
+
+  // Highlight the sidebar link for the section in view
+  const links = document.querySelectorAll(".nav a");
+  const targets = [...links].map(a => document.querySelector(a.getAttribute("href")));
+  window.addEventListener("scroll", () => {
+    let current = 0;
+    targets.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top <= 140) current = i;
+    });
+    links.forEach((a, i) => a.classList.toggle("active", i === current));
+  });
+</script>
+
+</body>
+</html>
